@@ -36,12 +36,12 @@ reason = "zod 3.x: pinned by n8n's own packages (the n8n-workflow peer, and @n8n
 [[IgnoredVulns]]
 id = "GHSA-6pq8-jhm2-2vcw"
 effectiveUntil = 2027-01-28
-reason = "qs 6.16.0 (dev only): @n8n/node-cli > @n8n/ai-node-sdk > @n8n/ai-utilities > @n8n/backend-network pins qs exactly; backend-network 1.22.5 (ours) and 2.4.1 (the latest) still pin 6.16.0; fixed in qs 6.16.1. Never in the published package; overrides are banned by n8n's lint rules. Lift when a backend-network release pins qs 6.16.1 or later."
+reason = "qs 6.16.0 (dev only): @n8n/node-cli > @n8n/ai-node-sdk > @n8n/ai-utilities > @n8n/backend-network pins qs exactly; backend-network 2.4.1 (ours under node-cli 1.4.1, and the latest) still pins 6.16.0; fixed in qs 6.16.1. Never in the published package; overrides are banned by n8n's lint rules. Lift when a backend-network release pins qs 6.16.1 or later."
 
 [[IgnoredVulns]]
 id = "GHSA-3g3m-2fjr-6pw4"
 effectiveUntil = 2027-02-03
-reason = "glob 11.1.0 (fixed in 13.0.7): dev-only, @n8n/node-cli 0.57.x > rimraf 6.0.1 cleans our own build output; no AbortSignal reaches it. Never in the published package; overrides are banned by n8n's lint rules."
+reason = "glob 11.1.0 (fixed in 13.0.7): dev-only, @n8n/node-cli 1.x > rimraf 6.0.1 cleans our own build output; no AbortSignal reaches it. Never in the published package; overrides are banned by n8n's lint rules."
 
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
