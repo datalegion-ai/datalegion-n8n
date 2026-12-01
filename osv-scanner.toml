@@ -41,7 +41,7 @@ reason = "qs 6.16.0 (dev only): @n8n/node-cli > @n8n/ai-node-sdk > @n8n/ai-utili
 [[IgnoredVulns]]
 id = "GHSA-3g3m-2fjr-6pw4"
 effectiveUntil = 2027-02-03
-reason = "glob 11.1.0 (fixed in 14.0.2): dev-only, @n8n/node-cli 0.57.x > rimraf 6.0.1 cleans our own build output; no AbortSignal reaches it. Never in the published package; overrides are banned by n8n's lint rules."
+reason = "glob 11.1.0 (fixed in 13.0.7): dev-only, @n8n/node-cli 0.57.x > rimraf 6.0.1 cleans our own build output; no AbortSignal reaches it. Never in the published package; overrides are banned by n8n's lint rules."
 
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
