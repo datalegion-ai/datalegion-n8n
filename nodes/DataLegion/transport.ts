@@ -6,12 +6,15 @@ import type {
 } from 'n8n-workflow';
 import { NodeApiError } from 'n8n-workflow';
 
+/** The production API's base URL. */
 export const API_URL = 'https://api.datalegion.ai';
 
 type ErrorBody = { detail?: unknown; error?: string; message?: string };
 
-// The API answers {error, message}; FastAPI's own errors wrap theirs in {detail}, a string,
-// an {error, message} object, or a list of validation problems ({msg}).
+/**
+ * The message to show for an error response, from the API's `{error, message}` body or FastAPI's `{detail}` (a
+ * string, an `{error, message}` object, or a list of validation problems with `msg`).
+ */
 export const errorMessage = (status: number, body: unknown): string => {
 	if (typeof body === 'string') {
 		// A plain-text body (a proxy or gateway in between, not the API) is the only explanation there is.
@@ -52,9 +55,12 @@ const HINTS: Record<number, string> = {
 const SERVER_HINT =
 	'A temporary Data Legion error. Run the workflow again, or turn on Retry On Fail in the node settings.';
 
-// POSTs to the API and returns the full response; the caller decides what a non-2xx means
-// (enrich treats 404 as "no match"). Any other status at or above 400 becomes a NodeApiError
-// whose message is the API's own explanation.
+/**
+ * POST `body` to `path` with the node's credential and return the full response.
+ *
+ * @param allowStatus - error statuses returned to the caller instead of thrown (enrich passes 404, "no match")
+ * @throws NodeApiError for any other status of 400 or above, with the API's message and a hint
+ */
 export async function post(
 	this: IExecuteFunctions,
 	path: string,
@@ -83,8 +89,7 @@ export async function post(
 	return response;
 }
 
-// Drops empty inputs so the API sees only what the user filled in; a blank optional field
-// would otherwise count as an identifier.
+/** The non-empty values among `keys`, as text: a blank optional field would otherwise count as an identifier. */
 export const compact = (values: IDataObject, keys: readonly string[]): IDataObject =>
 	Object.fromEntries(
 		keys

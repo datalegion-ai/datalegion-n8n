@@ -86,6 +86,7 @@ async function utility(
 	return (await post.call(this, '/utility/validate', fields, i)).body as IDataObject;
 }
 
+/** The Data Legion node: person and company enrichment, and the free data utilities, one call per item. */
 export class DataLegion implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Data Legion',
