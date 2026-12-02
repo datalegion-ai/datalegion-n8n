@@ -1,5 +1,5 @@
-// Calls the production API with DATALEGION_API_KEY (the internal test key the SDKs use). Enrich
-// calls bill that key's team like any other request; the utilities and /credits are free.
+// Calls the production API with DATALEGION_API_KEY. Enrich calls bill that key like any other
+// request; the utilities and /credits are free.
 import { describe, expect, inject, it } from 'vitest';
 
 import { DataLegionApi } from '../credentials/DataLegionApi.credentials';

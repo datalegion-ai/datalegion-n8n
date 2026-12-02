@@ -6,11 +6,11 @@ npm releases come only from `publish.yml`, on a `vX.Y.Z` tag: n8n verifies commu
 
 - **npm:** Trusted Publishing only. The package trusts `datalegion-ai/datalegion-n8n`, workflow `publish.yml`, environment `npm`, and refuses token publishes ("Require two-factor authentication and disallow bypass 2fa tokens" in the package settings). There is no npm token anywhere.
 - **GitHub:** the `npm` environment deploys only from `v*.*.*` tags, and only repository admins can create, move or delete `v*` tags. Both are managed as code with the rest of our GitHub settings.
-- **Secrets:** only `DATALEGION_API_KEY` (internal test key, as in the SDK repos), for the live tests in `test.yml` and `publish.yml`. Pull requests from forks never receive it.
+- **Secrets:** only `DATALEGION_API_KEY`, a test key, for the live tests in `test.yml` and `publish.yml`. Pull requests from forks never receive it.
 
 ## Verification on n8n Cloud
 
-Verified on n8n Cloud on 2026-10-21 through the [n8n Creator Portal](https://creators.n8n.io/nodes); it shows in the nodes panel there. Resubmit only if n8n asks.
+Verified on n8n Cloud through the [n8n Creator Portal](https://creators.n8n.io/nodes); it shows in the nodes panel there. Resubmit only if n8n asks.
 
 ## Every release
 

@@ -8,6 +8,7 @@ const toOptions = (fields: Field[]): INodeProperties[] =>
 // The API takes a full date, a year and month, or a year (enrich and validate alike).
 const BIRTH_DATE_HELP = 'Birth date as YYYY-MM-DD, YYYY-MM or YYYY';
 
+/** The inputs a person enrich can match on. */
 export const PERSON_IDENTIFIERS: Field[] = [
 	{ name: 'email', displayName: 'Email', description: 'Personal or work email address' },
 	{
@@ -63,6 +64,7 @@ export const PERSON_IDENTIFIERS: Field[] = [
 	},
 ];
 
+/** The inputs a company enrich can match on. */
 export const COMPANY_IDENTIFIERS: Field[] = [
 	{
 		name: 'domain',
@@ -84,8 +86,10 @@ export const COMPANY_IDENTIFIERS: Field[] = [
 	},
 ];
 
-// The fields /utility/validate accepts; /utility/clean accepts all but address and birth_date
-// (the API rejects any other name with a 400, so the operations offer exactly these).
+/**
+ * The fields /utility/validate accepts; /utility/clean accepts all but address and birth_date
+ * (the API rejects any other name with a 400, so the operations offer exactly these).
+ */
 export const DATA_FIELDS: Field[] = [
 	{ name: 'email', displayName: 'Email', description: 'Email address' },
 	{ name: 'phone', displayName: 'Phone', description: 'Phone number' },
@@ -125,10 +129,12 @@ const REQUIRED_FIELD_EXAMPLES = {
 	},
 };
 
+/** The fields /utility/clean accepts. */
 export const CLEAN_FIELDS = DATA_FIELDS.filter(
 	(field) => !['address', 'birth_date'].includes(field.name),
 );
 
+/** The API field names of `fields`. */
 export const names = (fields: Field[]) => fields.map((field) => field.name);
 
 const op = (
@@ -147,6 +153,7 @@ const show = (resource: string, operation: string) => ({
 	show: { resource: [resource], operation: [operation] },
 });
 
+/** The node's parameters, as n8n shows them. */
 export const properties: INodeProperties[] = [
 	{
 		displayName: 'Resource',

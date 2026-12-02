@@ -1,9 +1,4 @@
-# OSV-Scanner configuration
-#
-# Add [[IgnoredVulns]] entries here when osv-scanner reports a CVE that
-# doesn't actually apply (false positive due to incorrect affected range,
-# unreachable code path, etc.). Always include a `reason` so the next
-# person knows why it's ignored.
+# An [[IgnoredVulns]] entry is a finding that doesn't apply here, with its `reason`.
 #
 # Every entry below is in dev tooling, pinned by n8n's own packages;
 # the published package has no dependencies (test/package.test.mjs). Recheck when they expire.

@@ -40,8 +40,7 @@ describe('package', () => {
 		);
 	});
 
-	// npm refuses provenance for a new package unless access is public (the first publish failed
-	// on exactly that), and n8n verification needs provenance.
+	// npm refuses provenance for a new package unless access is public, and n8n verification needs it.
 	it('publishes publicly with provenance', () => {
 		expect(pkg.publishConfig).toEqual({ access: 'public', provenance: true });
 	});
