@@ -1,4 +1,4 @@
-// Vendored from the website repository's __tests__/_conventions.ts. Do not edit: re-copy it; the upgrade sweep diffs it.
+// Vendored from the shared test conventions. Do not edit: re-copy it; the upgrade sweep diffs it.
 /*
  * The test-suite conventions every Data Legion repo holds, checked from a repo's tracked files.
  * The TypeScript twin of the shared Python library's test conventions: the same three rules.
