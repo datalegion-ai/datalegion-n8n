@@ -27,9 +27,9 @@ updates:
       - dependency-name: '@n8n/node-cli'
         update-types: ['version-update:semver-major', 'version-update:semver-minor']
       # typescript stays on 5 because the n8n starter pins it (the `typescript` in @n8n/node-cli's
-      # templates); lift to 6 when the starter moves. TypeScript 7 also waits on typescript-eslint,
-      # whose latest release still peers typescript <6.1.0. (eslint is not held: `n8n-node lint`
-      # runs the project's own eslint.)
+      # templates); lift to 6 when the starter moves. TypeScript 7 also waits on
+      # typescript-eslint, whose latest release still peers typescript <6.1.0. (eslint is not
+      # held: `n8n-node lint` runs the project's own eslint.)
       - dependency-name: 'typescript'
         update-types: ['version-update:semver-major']
 

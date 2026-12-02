@@ -6,7 +6,10 @@ import type {
 	INodeProperties,
 } from 'n8n-workflow';
 
-/** The Data Legion API credential: an API key sent as the `API-Key` header, and an optional Sandbox Mode. */
+/**
+ * The Data Legion API credential: an API key sent as the `API-Key` header,
+ * and an optional Sandbox Mode.
+ */
 export class DataLegionApi implements ICredentialType {
 	name = 'dataLegionApi';
 

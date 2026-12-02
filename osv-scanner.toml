@@ -1,7 +1,7 @@
 # An [[IgnoredVulns]] entry is a finding that doesn't apply here, with its `reason`.
 #
-# Every entry below is in dev tooling, pinned by n8n's own packages;
-# the published package has no dependencies (test/package.test.mjs). Recheck when they expire.
+# Every entry below is in dev tooling, pinned by n8n's own packages; the published package has no
+# dependencies (test/package.test.mjs). Recheck when they expire.
 
 [[IgnoredVulns]]
 id = "GHSA-528h-pc64-c93x"

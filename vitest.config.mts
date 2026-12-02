@@ -9,7 +9,8 @@ export default defineConfig({
 	test: {
 		provide: { apiKey: process.env.DATALEGION_API_KEY ?? '' },
 		include: ['test/**/*.test.{ts,mjs,mts}'],
-		// Catches a hang; the package test builds and packs the node, which outlasts the 5s default on CI.
+		// Catches a hang; the package test builds and packs the node,
+		// which outlasts the 5s default on CI.
 		testTimeout: 30_000,
 	},
 });

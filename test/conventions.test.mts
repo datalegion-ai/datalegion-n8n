@@ -4,8 +4,8 @@ import { describe, expect, it } from 'vitest';
 
 import { duplicateTestBodies, silentTests, swallowingTests } from './_conventions.mts';
 
-// Test conventions (`_conventions.mts`, kept byte-identical to the shared copy): every test can fail,
-// none swallows an error, none repeats another's body.
+// Test conventions (`_conventions.mts`, kept byte-identical to the shared copy): every test can
+// fail, none swallows an error, none repeats another's body.
 const root = fileURLToPath(new URL('..', import.meta.url));
 
 describe('test conventions', () => {
