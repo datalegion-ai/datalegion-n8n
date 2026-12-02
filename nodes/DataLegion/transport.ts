@@ -89,7 +89,10 @@ export async function post(
 	return response;
 }
 
-/** The non-empty values among `keys`, as text: a blank optional field would otherwise count as an identifier. */
+/**
+ * The non-empty values among `keys`, numbers as text and strings trimmed: a blank optional field would otherwise
+ * count as an identifier.
+ */
 export const compact = (values: IDataObject, keys: readonly string[]): IDataObject =>
 	Object.fromEntries(
 		keys

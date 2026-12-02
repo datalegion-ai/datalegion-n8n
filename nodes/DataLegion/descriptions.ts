@@ -86,8 +86,10 @@ export const COMPANY_IDENTIFIERS: Field[] = [
 	},
 ];
 
-// The fields /utility/validate accepts; /utility/clean accepts all but address and birth_date
-// (the API rejects any other name with a 400, so the operations offer exactly these).
+/**
+ * The fields /utility/validate accepts; /utility/clean accepts all but address and birth_date
+ * (the API rejects any other name with a 400, so the operations offer exactly these).
+ */
 export const DATA_FIELDS: Field[] = [
 	{ name: 'email', displayName: 'Email', description: 'Email address' },
 	{ name: 'phone', displayName: 'Phone', description: 'Phone number' },
