@@ -12,8 +12,9 @@ export const API_URL = 'https://api.datalegion.ai';
 type ErrorBody = { detail?: unknown; error?: string; message?: string };
 
 /**
- * The message to show for an error response, from the API's `{error, message}` body or FastAPI's `{detail}` (a
- * string, an `{error, message}` object, or a list of validation problems with `msg`).
+ * The message to show for an error response, from the API's `{error, message}` body or
+ * FastAPI's `{detail}` (a string, an `{error, message}` object, or a list of validation
+ * problems with `msg`).
  */
 export const errorMessage = (status: number, body: unknown): string => {
 	if (typeof body === 'string') {
@@ -58,7 +59,8 @@ const SERVER_HINT =
 /**
  * POST `body` to `path` with the node's credential and return the full response.
  *
- * @param allowStatus - error statuses returned to the caller instead of thrown (enrich passes 404, "no match")
+ * @param allowStatus - error statuses returned to the caller instead of thrown (enrich
+ *   passes 404, "no match")
  * @throws NodeApiError for any other status of 400 or above, with the API's message and a hint
  */
 export async function post(
@@ -90,8 +92,8 @@ export async function post(
 }
 
 /**
- * The non-empty values among `keys`, numbers as text and strings trimmed: a blank optional field would otherwise
- * count as an identifier.
+ * The non-empty values among `keys`, numbers as text and strings trimmed: a blank optional
+ * field would otherwise count as an identifier.
  */
 export const compact = (values: IDataObject, keys: readonly string[]): IDataObject =>
 	Object.fromEntries(
