@@ -57,11 +57,11 @@
 		]
 	},
 	"devDependencies": {
-		"@n8n/node-cli": "1.5.1",
+		"@n8n/node-cli": "1.5.3",
 		"@vitest/coverage-v8": "^5.1.2",
 		"eslint": "10.16.0",
 		"lefthook": "^2.2.4",
-		"prettier": "3.10.1",
+		"prettier": "3.10.2",
 		"typescript": "5.9.3",
 		"vitest": "^5.1.2"
 	},
