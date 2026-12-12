@@ -5,3 +5,7 @@ coverage/
 .claude/
 
 __pycache__/
+
+# Git worktrees
+.worktrees/
+.wt/
