@@ -17,10 +17,10 @@
  * copies, which the upgrade sweep diffs. Only node: modules and typescript, which every one of
  * those repos has.
  */
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import ts from 'typescript';
 
 const TEST_FILES = ['*.test.ts', '*.test.tsx', '*.test.mts', '*.test.js', '*.test.mjs', '*.spec.ts', '*.spec.tsx', '*.spec.mts', '*.spec.js', '*.spec.mjs'];
@@ -289,7 +289,7 @@ export const duplicateTestBodies = (root: string, testFiles = TEST_FILES): strin
 };
 
 // The lint settings every TypeScript repo starts from
-const BASE_SHA256 = 'caed5d72e1c3f4e8a5bdf4e50e604cf97ba455356ab85dd556af19b9daa2a4ad';
+const BASE_SHA256 = '5942d98467f8770bfb6d0f552ce767e3f25d7b010eba597df16a0e3e67f633d1';
 const SCRIPTS = { knip: 'knip', lint: 'eslint . --max-warnings 0', typecheck: 'tsc --noEmit' };
 const MUST_BE_ON = ['noFallthroughCasesInSwitch', 'noImplicitOverride', 'noUncheckedIndexedAccess', 'strict'] as const;
 // `strict` turns these on, and a repo could still turn one off
@@ -315,6 +315,35 @@ const unexplainedRules = (source: ts.SourceFile): string[] => {
   return found;
 };
 
+/** The files of ours a repo's lint settings skip, but for one named outright with a comment saying why. */
+const skippedFiles = (root: string, source: ts.SourceFile): string[] => {
+  const found: string[] = [];
+  walk(source, (node) => {
+    if (!ts.isStringLiteralLike(node)) {
+      return;
+    }
+    const holder = ts.findAncestor(node, (outer) => ts.isCallExpression(outer) || ts.isPropertyAssignment(outer));
+    const global = holder && ts.isCallExpression(holder) && holder.expression.getText() === 'globalIgnores';
+    // Beside `files` or `rules`, `ignores` only narrows that block
+    const alone = holder && ts.isPropertyAssignment(holder) && holder.name.getText() === 'ignores' && ts.isObjectLiteralExpression(holder.parent)
+      && holder.parent.properties.every((property) => ['ignores', 'name'].includes(property.name?.getText() ?? ''));
+    if (!global && !alone) {
+      return;
+    }
+    const pattern = node.text;
+    if (/[{}!]/.test(pattern)) {
+      found.push(`${pattern}: write one plain pattern for each thing ignored`);
+      return;
+    }
+    const names = listed(root, `:(glob)${pattern.replace(/\/$/, '/**')}`);
+    const explained = (ts.getLeadingCommentRanges(source.text, node.getFullStart()) ?? []).length > 0;
+    if (names.length > 0 && !(explained && names.length === 1 && names[0] === pattern)) {
+      found.push(`${pattern}, which is ours to lint`);
+    }
+  });
+  return found;
+};
+
 const eslintProblems = (root: string): string[] => {
   const problems: string[] = [];
   const base = join(root, 'eslint.base.mjs');
@@ -332,27 +361,45 @@ const eslintProblems = (root: string): string[] => {
     problems.push('eslint.config.mjs: linterOptions are the shared file\'s to set');
   }
   const source = ts.createSourceFile('eslint.config.mjs', text, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+  problems.push(...skippedFiles(root, source).map((problem) => `eslint.config.mjs: ignores ${problem}`));
   return [...problems, ...unexplainedRules(source).map((rule) => `eslint.config.mjs: ${rule} has no comment saying why`)];
 };
 
 const typeProblems = (root: string): string[] => {
   const file = ts.readConfigFile(join(root, 'tsconfig.json'), (path) => ts.sys.readFile(path));
-  const { options } = ts.parseJsonConfigFileContent(file.config, ts.sys, root);
+  const { fileNames, options } = ts.parseJsonConfigFileContent(file.config, ts.sys, root);
+  const checked = new Set(fileNames.map((name) => relative(root, name)));
   return [
+    ...listed(root, '*.ts', '*.tsx', '*.mts', '*.cts').filter((name) => !checked.has(name)).map((name) => `tsconfig.json: ${name} goes unchecked`),
+    ...listed(root, '*/tsconfig.json').map((name) => `${name}: an editor and lint read it instead of the one at the root`),
     ...MUST_BE_ON.filter((name) => options[name] !== true).map((name) => `tsconfig.json: ${name} isn't on`),
     ...STRICT_PARTS.filter((name) => options[name] === false).map((name) => `tsconfig.json: ${name} is off`),
   ];
 };
+
+const KNIP_HIDES = new Set(['exclude', 'ignore', 'ignoreFiles', 'ignoreIssues', 'rules']);
+const keysWithin = (value: unknown): string[] => (value && typeof value === 'object' && !Array.isArray(value)
+  ? Object.entries(value).flatMap(([key, inner]) => [key, ...keysWithin(inner)])
+  : []);
+
+const knipProblems = (root: string): string[] => listed(root, 'knip.*', '.knip.*', 'package.json').flatMap((name) => {
+  if (!name.endsWith('.json')) {
+    return [`${name}: knip is set up in knip.json`];
+  }
+  const settings = JSON.parse(readFileSync(join(root, name), 'utf8')) as Record<string, unknown>;
+  return keysWithin(name === 'package.json' ? settings.knip : settings).filter((key) => KNIP_HIDES.has(key)).map((key) => `${name}: knip's ${key} hides unused code`);
+});
 
 /** How this repo's lint, types and unused-code checks differ from every other TypeScript repo's. */
 export const setupProblems = (root: string): string[] => {
   const { scripts = {} } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { scripts?: Record<string, string> };
   const workflows = listed(root, '.github/workflows/*.yml', '.github/workflows/*.yaml')
     .map((name) => ({ name, text: readFileSync(join(root, name), 'utf8').replace(/(^|\s)#.*$/gm, '$1') }));
-  const steps = workflows.filter(({ text }) => /^ {2}pull_request:/m.test(text)).flatMap(({ text }) => text.split(/^ +- (?=name:|run:|uses:)/m));
+  const steps = workflows.filter(({ text }) => /^ {2}pull_request:(?!(?:\n+ {4}.*)*?\n+ {4}paths(?:-ignore)?:)/m.test(text)).flatMap(({ text }) => text.split(/^ +- (?=name:|run:|uses:)/m));
   return [
     ...eslintProblems(root),
     ...typeProblems(root),
+    ...knipProblems(root),
     ...Object.entries(SCRIPTS).filter(([name, command]) => scripts[name] !== command).map(([name, command]) => `package.json: the ${name} script isn't "${command}"`),
     ...Object.keys(SCRIPTS).filter((name) => !steps.some((step) => new RegExp(`run: bun run ${name}\\s*$`, 'm').test(step) && !CANNOT_FAIL.test(step)))
       .map((name) => `.github/workflows: no pull request has to pass "bun run ${name}"`),
@@ -368,6 +415,9 @@ export const sharedProblems = (root: string): string[] => {
   }
   const run = 'import importlib.util as u, json, sys; from pathlib import Path; s = u.spec_from_file_location("c", sys.argv[1]); c = u.module_from_spec(s); s.loader.exec_module(c); '
     + 'print(json.dumps([p for f in (*[c.guidance_problems][:sys.argv[2] == "true"], c.security_setup_problems, c.raw_api_keys, c.signed_comments, c.broken_json) for p in f(Path.cwd())]))';
+  if (spawnSync('python3', ['-c', 'import tomllib']).status !== 0) {
+    throw new Error('These checks need Python 3.11 or newer as python3.');
+  }
   // A public repo has no CLAUDE.md
   const guided = String(listed(root, '*CLAUDE.md').length > 0);
   return JSON.parse(execFileSync('python3', ['-B', '-c', run, copy, guided], { cwd: root, encoding: 'utf8' })) as string[];
