@@ -1,0 +1,39 @@
+# Every entry is a development tool n8n's own packages pin, and its lint rules ban overrides. The published
+# package has no dependencies (test/package.test.mjs).
+vulnerabilities:
+  - id: CVE-2026-71429
+    statement: 'stream-json: @n8n/node-cli > @n8n/backend-common pins stream-json 1.x.'
+    expired_at: 2027-01-07
+  - id: CVE-2026-104182
+    statement: 'stream-json: @n8n/node-cli > @n8n/backend-common pins stream-json 1.x.'
+    expired_at: 2027-01-07
+  - id: CVE-2026-104183
+    statement: 'stream-json: @n8n/node-cli > @n8n/backend-common pins stream-json 1.x.'
+    expired_at: 2027-01-07
+  - id: CVE-2026-41907
+    statement: 'uuid: @n8n/node-cli > @langchain pins uuid 10.'
+    expired_at: 2027-01-07
+  - id: CVE-2026-110816
+    statement: 'qs: @n8n/node-cli > @n8n/backend-network pins qs 6.16.0.'
+    expired_at: 2027-01-28
+  - id: CVE-2026-118773
+    statement: 'glob: @n8n/node-cli > rimraf 6 cleans our own build output with it.'
+    expired_at: 2027-02-03
+  - id: CVE-2026-118764
+    statement: "minimatch: @n8n/node-cli's lint and build tools match our own files with it."
+    expired_at: 2027-02-03
+  - id: CVE-2026-140006
+    statement: "minimatch: @n8n/node-cli's lint and build tools match our own files with it."
+    expired_at: 2027-02-03
+  - id: CVE-2026-144291
+    statement: 'glob: @n8n/node-cli > rimraf 6 cleans our own build output with it.'
+    expired_at: 2027-02-03
+  - id: CVE-2026-141400
+    statement: "css-what: @n8n/eslint-plugin-community-nodes parses the lint rules' own selectors with it."
+    expired_at: 2027-02-12
+  - id: CVE-2026-141399
+    statement: "css-what: @n8n/eslint-plugin-community-nodes parses the lint rules' own selectors with it."
+    expired_at: 2027-02-12
+  - id: CVE-2026-141401
+    statement: "css-what: @n8n/eslint-plugin-community-nodes parses the lint rules' own selectors with it."
+    expired_at: 2027-02-12
