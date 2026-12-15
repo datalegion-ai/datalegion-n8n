@@ -7,7 +7,7 @@ import type {
 import { NodeApiError } from 'n8n-workflow';
 
 /** The production API's base URL. */
-export const API_URL = 'https://api.datalegion.ai';
+const API_URL = 'https://api.datalegion.ai';
 
 type ErrorBody = { detail?: unknown; error?: string; message?: string };
 
