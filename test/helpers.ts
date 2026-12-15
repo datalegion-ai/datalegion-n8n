@@ -8,7 +8,7 @@ import { vi } from 'vitest';
 
 import { DataLegion } from '../nodes/DataLegion/DataLegion.node';
 
-export type Response = { statusCode: number; body: unknown };
+type Response = { statusCode: number; body: unknown };
 export type Request = (options: IHttpRequestOptions) => Promise<Response>;
 
 // A stand-in for n8n's execute context: one input item per entry in `items`, each holding the
