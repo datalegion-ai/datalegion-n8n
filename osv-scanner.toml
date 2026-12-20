@@ -67,3 +67,8 @@ reason = "css-what 7.0.0 (nested selectors overflow the serializer; fixed in 8.1
 id = "GHSA-4x64-245j-54h4"
 effectiveUntil = 2027-02-12
 reason = "css-what 7.0.0 (raw structural delimiters re-emitted; fixed in 8.1.0): dev-only, @n8n/node-cli > @n8n/eslint-plugin-community-nodes 1.5.1 > css-select ^6 parses the lint rules' own selectors. Never in the published package; overrides are banned by n8n's lint rules. Lift when the plugin takes css-select 7."
+
+[[IgnoredVulns]]
+id = "GHSA-rfgr-cjwv-66j6"
+effectiveUntil = 2027-01-31
+reason = "semver 7.7.3 (ReDoS in range parsing, fixed in 7.8.6): @n8n/utils 2.6.2 pins semver exactly, reached through @n8n/node-cli 1.6.5 (dev) and through our n8n-workflow peer; every other copy resolves to 7.8.6. Never in the published package (only dist ships, and the n8n host supplies n8n-workflow); overrides are banned by n8n's lint rules. Lift when an @n8n/utils release pins 7.8.6 or later."
