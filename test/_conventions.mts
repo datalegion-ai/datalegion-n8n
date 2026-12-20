@@ -109,7 +109,11 @@ const tests = (file: string, source: ts.SourceFile): Test[] => {
       const fn = body(node);
       if (kind === 'test' && fn) {
         found.push({
-          file, fn, scopes, table: [...tables, table(node)].join('|'), where: [file, ...path, label(node)].join('::'),
+          file,
+          fn,
+          scopes,
+          table: [...tables, table(node)].join('|'),
+          where: [file, ...path, label(node)].join('::'),
         });
         return; // a test defined inside a test is no test
       }
@@ -289,7 +293,7 @@ export const duplicateTestBodies = (root: string, testFiles = TEST_FILES): strin
 };
 
 // The lint settings every TypeScript repo starts from
-const BASE_SHA256 = '5942d98467f8770bfb6d0f552ce767e3f25d7b010eba597df16a0e3e67f633d1';
+const BASE_SHA256 = 'f89abba5a64a67ad3958850b09ad547a113ebd1c00ad4e8cfbbb1d4188ce6643';
 const SCRIPTS = { knip: 'knip', lint: 'eslint . --max-warnings 0 --concurrency auto', typecheck: 'tsc --noEmit' };
 const MUST_BE_ON = ['noFallthroughCasesInSwitch', 'noImplicitOverride', 'noUncheckedIndexedAccess', 'strict'] as const;
 // `strict` turns these on, and a repo could still turn one off
