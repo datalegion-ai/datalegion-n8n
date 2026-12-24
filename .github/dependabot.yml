@@ -21,6 +21,10 @@ updates:
         update-types:
           - 'minor'
           - 'patch'
+      security:
+        applies-to: security-updates
+        patterns:
+          - '*'
     ignore:
       # typescript stays on 5 with n8n's starter (@n8n/node-cli's templates pin 5.9.2): their
       # tsconfig, which ours is, sets moduleResolution "node", and TypeScript 6 fails the build on
@@ -45,5 +49,9 @@ updates:
       prefix: 'chore(deps)'
     groups:
       actions:
+        patterns:
+          - '*'
+      security:
+        applies-to: security-updates
         patterns:
           - '*'

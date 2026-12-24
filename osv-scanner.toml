@@ -4,34 +4,9 @@
 # dependencies (test/package.test.mjs). Recheck when they expire.
 
 [[IgnoredVulns]]
-id = "GHSA-528h-pc64-c93x"
-effectiveUntil = 2027-01-07
-reason = "stream-json: dev-only: @n8n/node-cli > @n8n/backend-common pins stream-json 1.x. Never in the published package; overrides are banned by n8n's lint rules."
-
-[[IgnoredVulns]]
-id = "GHSA-hqr4-qq8f-hg3x"
-effectiveUntil = 2027-01-07
-reason = "stream-json: dev-only: @n8n/node-cli > @n8n/backend-common pins stream-json 1.x. Never in the published package; overrides are banned by n8n's lint rules."
-
-[[IgnoredVulns]]
-id = "GHSA-mjw6-4jj6-33hc"
-effectiveUntil = 2027-01-07
-reason = "stream-json: dev-only: @n8n/node-cli > @n8n/backend-common pins stream-json 1.x. Never in the published package; overrides are banned by n8n's lint rules."
-
-[[IgnoredVulns]]
 id = "GHSA-w5hq-g745-h8pq"
 effectiveUntil = 2027-01-07
 reason = "uuid: dev-only: @n8n/node-cli > @langchain/classic and @langchain/community pin uuid 10. Never in the published package; overrides are banned by n8n's lint rules."
-
-[[IgnoredVulns]]
-id = "GHSA-mrhx-c7xc-m3w5"
-effectiveUntil = 2027-01-24
-reason = "zod 3.x: pinned by n8n's own packages (the n8n-workflow peer, and @n8n/node-cli > @n8n/ai-node-sdk > @langchain); the fix is zod 4. This package ships no dependencies, so never in the published package; overrides are banned by n8n's lint rules."
-
-[[IgnoredVulns]]
-id = "GHSA-6pq8-jhm2-2vcw"
-effectiveUntil = 2027-01-28
-reason = "qs 6.16.0 (dev only): @n8n/node-cli > @n8n/ai-node-sdk > @n8n/ai-utilities > @n8n/backend-network pins qs exactly; backend-network 2.4.1 (ours under node-cli 1.4.1, and the latest) still pins 6.16.0; fixed in qs 6.16.1. Never in the published package; overrides are banned by n8n's lint rules. Lift when a backend-network release pins qs 6.16.1 or later."
 
 [[IgnoredVulns]]
 id = "GHSA-3g3m-2fjr-6pw4"
@@ -49,26 +24,51 @@ effectiveUntil = 2027-02-03
 reason = "minimatch 10.2.6 (escape() output, fixed in 11.0.8): dev-only, the same @n8n/node-cli tooling as GHSA-g3hv-75wg-m249 (@oclif/core, glob 11, ts-morph and typescript-estree 8.70 all ask ^10), matching our own configs and files; nothing calls minimatch.escape on input. Never in the published package; overrides are banned by n8n's lint rules."
 
 [[IgnoredVulns]]
-id = "GHSA-c6wh-w8c3-cv3g"
-effectiveUntil = 2027-02-03
-reason = "glob 11.1.0 (absolute ignore bypassed under a braced root, fixed in 14.0.6): dev-only, @n8n/node-cli 1.x > rimraf 6.0.1 cleans our own build output with no ignore patterns. Never in the published package; overrides are banned by n8n's lint rules."
-
-[[IgnoredVulns]]
 id = "GHSA-2xp8-p559-r942"
 effectiveUntil = 2027-02-12
-reason = "css-what 7.0.0 (nested selectors overflow the parser; fixed in 8.1.0): dev-only, @n8n/node-cli > @n8n/eslint-plugin-community-nodes 1.5.1 > css-select ^6 parses the lint rules' own selectors. Never in the published package; overrides are banned by n8n's lint rules. Lift when the plugin takes css-select 7."
+reason = "css-what 7.0.0 (nested selectors overflow the parser; fixed in 8.1.0): dev-only, @n8n/node-cli > @n8n/eslint-plugin-community-nodes 1.7.2 > css-select ^6 parses the lint rules' own selectors. Never in the published package; overrides are banned by n8n's lint rules. Lift when the plugin takes css-select 7."
 
 [[IgnoredVulns]]
 id = "GHSA-9j36-46c5-8qff"
 effectiveUntil = 2027-02-12
-reason = "css-what 7.0.0 (nested selectors overflow the serializer; fixed in 8.1.0): dev-only, @n8n/node-cli > @n8n/eslint-plugin-community-nodes 1.5.1 > css-select ^6 parses the lint rules' own selectors. Never in the published package; overrides are banned by n8n's lint rules. Lift when the plugin takes css-select 7."
+reason = "css-what 7.0.0 (nested selectors overflow the serializer; fixed in 8.1.0): dev-only, @n8n/node-cli > @n8n/eslint-plugin-community-nodes 1.7.2 > css-select ^6 parses the lint rules' own selectors. Never in the published package; overrides are banned by n8n's lint rules. Lift when the plugin takes css-select 7."
 
 [[IgnoredVulns]]
 id = "GHSA-4x64-245j-54h4"
 effectiveUntil = 2027-02-12
-reason = "css-what 7.0.0 (raw structural delimiters re-emitted; fixed in 8.1.0): dev-only, @n8n/node-cli > @n8n/eslint-plugin-community-nodes 1.5.1 > css-select ^6 parses the lint rules' own selectors. Never in the published package; overrides are banned by n8n's lint rules. Lift when the plugin takes css-select 7."
+reason = "css-what 7.0.0 (raw structural delimiters re-emitted; fixed in 8.1.0): dev-only, @n8n/node-cli > @n8n/eslint-plugin-community-nodes 1.7.2 > css-select ^6 parses the lint rules' own selectors. Never in the published package; overrides are banned by n8n's lint rules. Lift when the plugin takes css-select 7."
 
 [[IgnoredVulns]]
 id = "GHSA-rfgr-cjwv-66j6"
 effectiveUntil = 2027-01-31
-reason = "semver 7.7.3 (ReDoS in range parsing, fixed in 7.8.6): @n8n/utils 2.6.2 pins semver exactly, reached through @n8n/node-cli 1.6.5 (dev) and through our n8n-workflow peer; every other copy resolves to 7.8.6. Never in the published package (only dist ships, and the n8n host supplies n8n-workflow); overrides are banned by n8n's lint rules. Lift when an @n8n/utils release pins 7.8.6 or later."
+reason = "semver 7.7.3 (ReDoS in range parsing, fixed in 7.8.6): @n8n/utils 2.7.2 pins semver exactly, reached through @n8n/node-cli 1.7.4 (dev) and through our n8n-workflow peer; every other copy resolves to 7.8.6. Never in the published package (only dist ships, and the n8n host supplies n8n-workflow); overrides are banned by n8n's lint rules. Lift when an @n8n/utils release pins 7.8.6 or later."
+
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf"
+effectiveUntil = 2027-02-12
+reason = "domutils 3.2.2 (slow removeSubsets() on deeply nested documents; fixed in 4.1.0): dev-only, @n8n/node-cli > @n8n/eslint-plugin-community-nodes 1.7.2 > css-select ^6 reads our own icon files when lint checks their contrast. Never in the published package; overrides are banned by n8n's lint rules. Lift when the plugin takes css-select 7."
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj"
+effectiveUntil = 2027-02-12
+reason = "domutils 3.2.2 (findOne() and existsOne() overflow the stack on deeply nested documents; fixed in 4.1.0): dev-only, @n8n/node-cli > @n8n/eslint-plugin-community-nodes 1.7.2 > css-select ^6 reads our own icon files when lint checks their contrast. Never in the published package; overrides are banned by n8n's lint rules. Lift when the plugin takes css-select 7."
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr"
+effectiveUntil = 2027-02-12
+reason = "domutils 3.2.2 (getFeed() multiplies media objects in nested feeds; fixed in 4.1.0): dev-only, @n8n/node-cli > @n8n/eslint-plugin-community-nodes 1.7.2 > css-select ^6 reads our own icon files when lint checks their contrast. Never in the published package; overrides are banned by n8n's lint rules. Lift when the plugin takes css-select 7."
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762"
+effectiveUntil = 2027-02-12
+reason = "domutils 3.2.2 (text extraction overflows the stack on deeply nested documents; fixed in 4.1.0): dev-only, @n8n/node-cli > @n8n/eslint-plugin-community-nodes 1.7.2 > css-select ^6 reads our own icon files when lint checks their contrast. Never in the published package; overrides are banned by n8n's lint rules. Lift when the plugin takes css-select 7."
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp"
+effectiveUntil = 2027-02-12
+reason = "domutils 3.2.2 (slow position comparison on deeply nested documents; fixed in 4.1.0): dev-only, @n8n/node-cli > @n8n/eslint-plugin-community-nodes 1.7.2 > css-select ^6 reads our own icon files when lint checks their contrast. Never in the published package; overrides are banned by n8n's lint rules. Lift when the plugin takes css-select 7."
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w"
+effectiveUntil = 2027-02-12
+reason = "domutils 3.2.2 (slow find() and findAll() on deeply nested documents; fixed in 4.1.0): dev-only, @n8n/node-cli > @n8n/eslint-plugin-community-nodes 1.7.2 > css-select ^6 reads our own icon files when lint checks their contrast. Never in the published package; overrides are banned by n8n's lint rules. Lift when the plugin takes css-select 7."
