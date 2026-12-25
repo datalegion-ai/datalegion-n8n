@@ -159,7 +159,7 @@ describe('enrich', () => {
 		await expect(failure).rejects.toMatchObject({
 			message: 'Out of credits',
 			httpCode: '402',
-			description: expect.stringContaining('Add credits'),
+			description: expect.stringContaining('once it has more'),
 		});
 	});
 
