@@ -32,7 +32,7 @@ Turn on **Sandbox Mode** in the Data Legion credential to try a workflow without
 
 ## Errors
 
-The node shows the API's own error message. Out of credits (402) and an endpoint the key is not scoped to (403) say so; for rate limits (429), turn on **Retry On Fail** in the node settings. With **On Error: Continue**, a failed item comes out as `{ "error": "..." }` and the rest of the items go on.
+The node shows the API's own error message. It says when the account is out of credits or the key reached its limit (402), and when the key or plan doesn't cover the call (403); for rate limits (429), turn on **Retry On Fail** in the node settings. With **On Error: Continue**, a failed item comes out as `{ "error": "..." }` and the rest of the items go on.
 
 ## Compatibility
 

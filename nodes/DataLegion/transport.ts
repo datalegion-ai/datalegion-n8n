@@ -48,8 +48,8 @@ export const errorMessage = (status: number, body: unknown): string => {
 const HINTS: Record<number, string> = {
 	400: 'Check the values mapped into this node; the message names the field the API rejected.',
 	401: 'Check the API key in the Data Legion credential.',
-	402: 'The account is out of credits for this endpoint, or they expired. Running the workflow again works once it has more.',
-	403: 'This API key is not allowed to call this endpoint. Check its scopes in the Data Legion dashboard.',
+	402: 'Out of credits, or this API key reached its own limit. The message says which, and what to do.',
+	403: 'The API key or the plan does not cover this call. The message says which.',
 	422: 'Check the values mapped into this node; the message names the field the API rejected.',
 	429: 'Rate limited. Turn on Retry On Fail in the node settings, or slow the workflow down.',
 };

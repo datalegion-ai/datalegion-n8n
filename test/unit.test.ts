@@ -159,14 +159,14 @@ describe('enrich', () => {
 		await expect(failure).rejects.toMatchObject({
 			message: 'Out of credits',
 			httpCode: '402',
-			description: expect.stringContaining('once it has more'),
+			description: expect.stringContaining('reached its own limit'),
 		});
 	});
 
 	it.each([
 		[400, 'Check the values'],
 		[422, 'Check the values'],
-		[403, 'scopes'],
+		[403, 'does not cover this call'],
 		[429, 'Retry On Fail'],
 		[500, 'temporary'],
 		[503, 'temporary'],
