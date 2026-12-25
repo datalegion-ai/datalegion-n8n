@@ -42,11 +42,16 @@ jobs:
           node-version: '26'
           registry-url: 'https://registry.npmjs.org'
 
-      - name: Check the tag matches package.json
+      - name: Check the tag matches package.json and the manifest
         run: |
           version=$(node -p "require('./package.json').version")
           if [ "${GITHUB_REF_NAME}" != "v${version}" ]; then
             echo "::error::tag ${GITHUB_REF_NAME} does not match package.json version ${version}"
+            exit 1
+          fi
+          # Where the next release PR counts from
+          if [ "$(jq -r '."."' .release-please-manifest.json)" != "$version" ]; then
+            echo "::error::.release-please-manifest.json is not version ${version}; bump it in a PR before tagging"
             exit 1
           fi
 
@@ -73,10 +78,14 @@ jobs:
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
-        # The release PR's merge left a draft with the changelog; a tag pushed by hand has none
+        # The release PR's merge left a draft with the changelog; a tag pushed by hand has none.
+        # --target main: GitHub refuses to publish a draft whose commit has other workflow files than main's. The tag stays put.
         run: |
-          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --verify-tag
+          if FOUND=$(gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" 2>&1); then
+            gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --verify-tag --target main
+          elif [ "$FOUND" != "release not found" ]; then
+            echo "::error::Could not look up the release: $FOUND"
+            exit 1
           else
             gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
           fi
