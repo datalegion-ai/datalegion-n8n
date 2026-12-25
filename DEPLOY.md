@@ -14,7 +14,9 @@ Verified on n8n Cloud through the [n8n Creator Portal](https://creators.n8n.io/n
 
 ## Every release
 
-1. In a PR, bump `version` in `package.json` (patch for fixes, minor for new operations or fields) and run `npm install` so `package-lock.json` matches. Merge.
-2. Tag the merge commit as a repository admin: `git tag vX.Y.Z && git push origin vX.Y.Z`. `publish.yml` checks the tag matches `package.json`, runs the tests, then lints, builds and publishes with provenance.
+1. Start each PR's title with its kind: `fix:` for a fix, `feat:` for a new operation or field, `feat!:` for a change that breaks a workflow, and `ci:`, `docs:`, `chore:` and the like for work users don't notice. `pr-title.yml` checks it.
+2. release-please keeps one open PR with the next version and its changelog, worked out from those titles. Merge it to release. It tags the merge, and `publish.yml` runs the tests, then lints, builds and publishes with provenance.
+
+To release by hand instead, bump `version` in `package.json` and `.release-please-manifest.json` in a PR, run `npm install` so `package-lock.json` matches, merge, and push the tag as a repository admin: `git tag vX.Y.Z && git push origin vX.Y.Z`.
 
 A published version can't be replaced; fix forward with a new version.

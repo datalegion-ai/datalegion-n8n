@@ -1,2 +1,4 @@
 # Vendored test conventions (see its header); kept as copied.
 test/_conventions.mts
+# release-please writes it.
+CHANGELOG.md
