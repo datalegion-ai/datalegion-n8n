@@ -293,7 +293,7 @@ export const duplicateTestBodies = (root: string, testFiles = TEST_FILES): strin
 };
 
 // The lint settings every TypeScript repo starts from
-const BASE_SHA256 = 'f89abba5a64a67ad3958850b09ad547a113ebd1c00ad4e8cfbbb1d4188ce6643';
+const BASE_SHA256 = 'a3ce302ac2ab369e5f3e55d47b58c84e97c33287776cc5d0b744a521dbea1663';
 const SCRIPTS = { knip: 'knip', lint: 'eslint . --max-warnings 0 --concurrency auto', typecheck: 'tsc --noEmit' };
 const MUST_BE_ON = ['noFallthroughCasesInSwitch', 'noImplicitOverride', 'noUncheckedIndexedAccess', 'strict'] as const;
 // `strict` turns these on, and a repo could still turn one off
